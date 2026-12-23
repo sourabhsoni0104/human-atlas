@@ -40,3 +40,7 @@ next-env.d.ts
 /outputs/
 /work/
 *.tsbuildinfo
+
+# generated geometry
+# Raw geometry chunks are build artifacts; only the committed .bin.gz ship.
+/public/models/*.bin

@@ -18,6 +18,8 @@ export interface XRControllerSet {
  dispose:()=>void;
 }
 
+export interface XRHandCallbacks {onPinchStart:(input:XRControllerInput)=>void;onPinchEnd:(input:XRControllerInput)=>void}
+
 export interface XRHandSet {update:()=>void;reset:()=>void;dispose:()=>void}
 
 export function rayFromController(controller:T.Object3D,target=new T.Ray()):T.Ray{
@@ -44,9 +46,9 @@ export function createXRControllers(renderer:T.WebGLRenderer,parent:T.Object3D,c
  return {inputs,reset,dispose:()=>{reset();inputs.forEach(input=>{input.targetRay.remove(input.rayLine);parent.remove(input.targetRay);});geometry.dispose();materials.forEach(material=>material.dispose());}};
 }
 
-export function createXRHands(renderer:T.WebGLRenderer,parent:T.Object3D,controllers:XRControllerSet,onPinch:(input:XRControllerInput)=>void):XRHandSet{
+export function createXRHands(renderer:T.WebGLRenderer,parent:T.Object3D,controllers:XRControllerSet,callbacks:XRHandCallbacks):XRHandSet{
  const geometry=new T.SphereGeometry(1,8,6),material=new T.MeshStandardMaterial({color:0xbcd8d5,roughness:.72,metalness:.02}),matrix=new T.Matrix4(),scale=new T.Vector3();
- const hands=[0,1].map(index=>{const hand=renderer.xr.getHand(index) as XRHandSpace,model=new T.InstancedMesh(geometry,material,30);model.name=`xr-hand-model-${index}`;model.frustumCulled=false;model.count=0;model.instanceMatrix.setUsage(T.DynamicDrawUsage);hand.add(model);hand.visible=false;hand.addEventListener('connected',event=>{hand.visible=!!event.data.hand;});hand.addEventListener('disconnected',()=>{hand.visible=false;model.count=0;});hand.addEventListener('pinchstart',()=>{const input=controllers.inputs[index];if(input.connected&&input.handTracking)onPinch(input);});parent.add(hand);return {hand,model};});
+ const hands=[0,1].map(index=>{const hand=renderer.xr.getHand(index) as XRHandSpace,model=new T.InstancedMesh(geometry,material,30);model.name=`xr-hand-model-${index}`;model.frustumCulled=false;model.count=0;model.instanceMatrix.setUsage(T.DynamicDrawUsage);hand.add(model);hand.visible=false;hand.addEventListener('connected',event=>{hand.visible=!!event.data.hand;});hand.addEventListener('disconnected',()=>{hand.visible=false;model.count=0;callbacks.onPinchEnd(controllers.inputs[index]);});hand.addEventListener('pinchstart',()=>{const input=controllers.inputs[index];if(input.connected&&input.handTracking)callbacks.onPinchStart(input);});hand.addEventListener('pinchend',()=>{callbacks.onPinchEnd(controllers.inputs[index]);});parent.add(hand);return {hand,model};});
  const update=()=>hands.forEach(({hand,model})=>{if(!hand.visible){model.count=0;return;}let count=0;Object.values(hand.joints).forEach(joint=>{if(!joint?.visible)return;scale.setScalar(joint.jointRadius??.008);matrix.compose(joint.position,joint.quaternion,scale);model.setMatrixAt(count++,matrix);});model.count=count;model.instanceMatrix.needsUpdate=true;});
  const reset=()=>hands.forEach(({hand,model})=>{hand.visible=false;model.count=0;});
  return {update,reset,dispose:()=>{reset();hands.forEach(({hand,model})=>{hand.remove(model);parent.remove(hand);});geometry.dispose();material.dispose();}};

@@ -9,7 +9,7 @@ Human Atlas progressively enhances the existing desktop/mobile viewer with direc
 - controller rays, hover, and anatomy selection
 - squeeze grab, one-hand movement/yaw, and two-hand scaling from 0.15× to 3×
 - world-space systems menu and selected-structure card
-- optional hand models and pinch selection
+- optional hand models, pinch selection, and pinch manipulation (one-hand move/yaw, two-hand rotate and scale)
 - opt-in Quest rendering diagnostics
 - installable web manifest and immersive PWA launch route
 
@@ -29,8 +29,8 @@ Run the complete local suite:
 ```sh
 npm run check
 npm run validate:xr
-node scripts/validate-atlas.mjs
-node scripts/validate-interactions.mjs
+npm run validate:atlas
+npm run validate:interactions
 npm run build
 ```
 
@@ -39,7 +39,9 @@ npm run build
 - Trigger: activate spatial UI or select anatomy
 - Squeeze/grip: move and yaw the atlas
 - Two grips: move, rotate, and scale the atlas
-- Hand pinch: activate spatial UI or select anatomy
+- Hand pinch (on a structure or the menu): select / activate
+- Hand pinch (empty space): grab to move the atlas; point to turn it
+- Two-hand pinch: move, rotate, and scale the atlas (0.15×–3×)
 - Spatial Reset: restore anatomy state and placement
 
 ## Quest PWA packaging
@@ -47,7 +49,7 @@ npm run build
 The production manifest is available at:
 
 ```text
-https://human-atlas-zeta.vercel.app/manifest.webmanifest
+https://human-atlas-seven.vercel.app/manifest.webmanifest
 ```
 
 Install Meta Quest Bubblewrap outside the repository, then initialize and build:
@@ -55,7 +57,7 @@ Install Meta Quest Bubblewrap outside the repository, then initialize and build:
 ```sh
 npm install --global @meta-quest/bubblewrap-cli
 bubblewrap init \
-  --manifest=https://human-atlas-zeta.vercel.app/manifest.webmanifest \
+  --manifest=https://human-atlas-seven.vercel.app/manifest.webmanifest \
   --metaquest
 bubblewrap build
 ```
@@ -66,7 +68,7 @@ After the final Android package name and signing certificate are known, generate
 
 ```text
 public/.well-known/assetlinks.json
-https://human-atlas-zeta.vercel.app/.well-known/assetlinks.json
+https://human-atlas-seven.vercel.app/.well-known/assetlinks.json
 ```
 
 Do not create a placeholder `assetlinks.json`: its package name and fingerprint must match the signed APK exactly.
@@ -79,7 +81,7 @@ Before claiming Quest completion, test on Quest 3:
 - floor height, life-size placement, and passthrough transparency
 - both controllers, hover, trigger selection, and squeeze manipulation
 - two-controller scale limits and reset
-- hand appearance, pinch selection, and controller return
+- hand appearance, pinch selection, one- and two-hand pinch manipulation, and controller return
 - spatial menu readability and hit targets
 - sustained frame cadence with `?debugXR=1`
 - installed PWA launch, asset-link verification, and exit/re-entry

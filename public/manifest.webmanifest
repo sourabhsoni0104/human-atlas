@@ -1,12 +1,12 @@
 {
-  "name": "Human Atlas XR",
-  "short_name": "Human Atlas XR",
+  "name": "Human Atlas",
+  "short_name": "Human Atlas",
   "id": "/",
   "start_url": "/?xr=mr",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#0b4a4f",
+  "theme_color": "#0b4a4f",
   "icons": [
     {
       "src": "/icons/icon-192.png",

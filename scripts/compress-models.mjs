@@ -4,6 +4,9 @@ const base=new URL('../public/models/',import.meta.url);
 for(const name of fs.readdirSync(base).filter(n=>n==='atlas.json')){
  const path=new URL(name,base),atlas=JSON.parse(fs.readFileSync(path));
  let bytes=0;
+ // Raw .bin chunks are no longer committed; they come from the convert/optimize pipeline.
+ const missing=atlas.chunks.map(c=>c.url.split('/').pop()).filter(n=>!fs.existsSync(new URL(n,base)));
+ if(missing.length){console.error(`Missing raw chunks: ${missing.join(', ')}\nRaw .bin chunks are build artifacts and are no longer committed. Regenerate them with scripts/convert-anatomy.py and scripts/optimize-anatomy.mjs before compressing.`);process.exit(1);}
  for(const c of atlas.chunks){const compressed=gzipSync(fs.readFileSync(new URL(c.url.split('/').pop(),base)),{level:9});c.gzip=c.url+'.gz';c.gzipBytes=compressed.length;fs.writeFileSync(new URL(c.gzip.split('/').pop(),base),compressed);bytes+=compressed.length;}
  fs.writeFileSync(path,JSON.stringify(atlas));console.log(`${name}: ${(bytes/1e6).toFixed(1)} MB compressed download`);
 }
