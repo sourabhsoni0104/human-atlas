@@ -49,7 +49,7 @@ npm run build
 The production manifest is available at:
 
 ```text
-https://human-atlas-seven.vercel.app/manifest.webmanifest
+https://human-atlas-zeta.vercel.app/manifest.webmanifest
 ```
 
 Install Meta Quest Bubblewrap outside the repository, then initialize and build:
@@ -57,7 +57,7 @@ Install Meta Quest Bubblewrap outside the repository, then initialize and build:
 ```sh
 npm install --global @meta-quest/bubblewrap-cli
 bubblewrap init \
-  --manifest=https://human-atlas-seven.vercel.app/manifest.webmanifest \
+  --manifest=https://human-atlas-zeta.vercel.app/manifest.webmanifest \
   --metaquest
 bubblewrap build
 ```
@@ -68,7 +68,7 @@ After the final Android package name and signing certificate are known, generate
 
 ```text
 public/.well-known/assetlinks.json
-https://human-atlas-seven.vercel.app/.well-known/assetlinks.json
+https://human-atlas-zeta.vercel.app/.well-known/assetlinks.json
 ```
 
 Do not create a placeholder `assetlinks.json`: its package name and fingerprint must match the signed APK exactly.

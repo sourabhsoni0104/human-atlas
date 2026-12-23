@@ -1269,7 +1269,7 @@ Initialize the Quest package using the production manifest:
 
 ```bash
 bubblewrap init \
-  --manifest=https://human-atlas-seven.vercel.app/manifest.webmanifest \
+  --manifest=https://human-atlas-zeta.vercel.app/manifest.webmanifest \
   --metaquest
 ```
 
@@ -1315,7 +1315,7 @@ After creating the signing certificate:
 For this repository that means Vercel must serve:
 
 ```text
-https://human-atlas-seven.vercel.app/.well-known/assetlinks.json
+https://human-atlas-zeta.vercel.app/.well-known/assetlinks.json
 ```
 
 Do not commit private keystores.
